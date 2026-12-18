@@ -11,7 +11,7 @@ requires-python = ">=3.10"
 license = "LicenseRef-ValX-Modified-MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Infinitode Pty Ltd", email = "infinitode.ltd@gmail.com" }]
-dependencies = ["packaging", "scikit-learn"]
+dependencies = []
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
@@ -22,6 +22,10 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
 ]
+
+[project.optional-dependencies]
+# The bundled pickle models have not been validated with scikit-learn 1.10+.
+hate-speech = ["packaging", "scikit-learn<1.10"]
 
 [project.urls]
 Repository = "https://github.com/Infinitode/ValX"

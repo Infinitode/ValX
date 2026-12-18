@@ -1,3 +1,4 @@
+import importlib.util
 import subprocess
 import sys
 import tempfile
@@ -160,6 +161,31 @@ class HateSpeechTests(unittest.TestCase):
             check=True,
         )
 
+    def test_missing_sklearn_gives_optional_extra_install_guidance(self):
+        script = """
+import builtins
+import valx
+
+original_import = builtins.__import__
+def without_sklearn(name, *args, **kwargs):
+    if name == 'sklearn' or name.startswith('sklearn.'):
+        raise ModuleNotFoundError("No module named 'sklearn'", name='sklearn')
+    return original_import(name, *args, **kwargs)
+builtins.__import__ = without_sklearn
+try:
+    valx.detect_hate_speech('hello')
+except ImportError as error:
+    assert "pip install 'valx[hate-speech]'" in str(error)
+else:
+    raise AssertionError('Expected guidance when scikit-learn is unavailable')
+"""
+        subprocess.run(
+            [sys.executable, "-c", script],
+            cwd=Path(valx.__file__).resolve().parent.parent,
+            check=True,
+        )
+
+    @unittest.skipUnless(importlib.util.find_spec("sklearn"), "install the hate-speech extra to test model inference")
     def test_bundled_model_prediction_and_filtering(self):
         offensive = "You're so stupid."
         clean = "Good morning, have a nice day."

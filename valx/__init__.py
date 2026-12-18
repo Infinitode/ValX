@@ -2915,8 +2915,17 @@ MODEL_DIR = os.path.join(os.path.dirname(__file__), 'models')
 
 @lru_cache(maxsize=1)
 def _load_hate_speech_models():
+    try:
+        from sklearn import __version__
+    except ModuleNotFoundError as error:
+        if error.name == 'sklearn':
+            raise ImportError(
+                "Hate-speech detection requires scikit-learn. Install ValX with "
+                "`pip install 'valx[hate-speech]'` to enable this feature."
+            ) from error
+        raise
+
     from packaging.version import Version
-    from sklearn import __version__
 
     # scikit-learn 1.3 changed the serialized decision-tree layout.
     filename = 'classifier_upgraded.pkl' if Version(__version__).release >= (1, 3) else 'decision_tree_model.sav'
