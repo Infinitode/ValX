@@ -9,6 +9,10 @@
 
 An open-source Python library for data cleaning tasks. It includes functions for profanity detection, and removal, and detection and removal of personal information. Also includes hate speech and offensive language detection and removal, using AI.
 
+## Changes in 0.2.8
+
+- Scikit-learn is now optional. Install `valx[hate-speech]` to enable the hate-speech detection and removal functions; the core filters work without it. The extra currently constrains scikit-learn to `<1.10` for compatibility with the bundled models.
+
 ## Changes in 0.2.7
 
 - Sensitive information redaction now uses exact match positions on each line and merges overlaps, so it won't redact unrelated copies of a substring or leave part of an overlapping match exposed. Parenthesized phone area codes and signed coordinates are included in the matches.

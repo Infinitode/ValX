@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "valx"
-version = "0.2.7"
+version = "0.2.8"
 description = "Text filters for profanity, sensitive information, and offensive speech."
 readme = "README.md"
 requires-python = ">=3.10"
