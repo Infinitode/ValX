@@ -88,7 +88,7 @@ The core package provides profanity and sensitive-information filters without in
 pip install 'valx[hate-speech]'
 ```
 
-The extra installs scikit-learn and the model-version helper needed by the bundled models. Without it, importing ValX and using its other filters works normally; a hate-speech call that needs model inference raises an `ImportError` with installation guidance. You can add the extra to an existing install with the same command.
+The extra installs scikit-learn (currently `<1.10`, the tested range for the bundled models) and the model-version helper they need. Without it, importing ValX and using its other filters works normally; a hate-speech call that needs model inference raises an `ImportError` with installation guidance. You can add the extra to an existing install with the same command.
 
 ## Supported Python Versions
 

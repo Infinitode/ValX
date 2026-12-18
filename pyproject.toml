@@ -24,7 +24,8 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-hate-speech = ["packaging", "scikit-learn"]
+# The bundled pickle models have not been validated with scikit-learn 1.10+.
+hate-speech = ["packaging", "scikit-learn<1.10"]
 
 [project.urls]
 Repository = "https://github.com/Infinitode/ValX"
