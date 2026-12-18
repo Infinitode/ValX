@@ -46,7 +46,7 @@ jobs:
           python -m twine check --strict dist/*
       - name: Test the installed wheel
         run: |
-          python -m pip install dist/*.whl
+          python -m pip install scikit-learn packaging dist/*.whl
           python -I test.py
       - name: Upload checked distributions
         id: upload
